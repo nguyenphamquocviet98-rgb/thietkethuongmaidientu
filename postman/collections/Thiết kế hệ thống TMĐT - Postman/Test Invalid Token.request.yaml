@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: "{{base_url}}/auth/me"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: invalid-token
+scripts:
+  - type: afterResponse
+    code: "pm.test('Khong duoc xac thuc', function () {\r
+
+      \    pm.expect(pm.response.code).to.not.equal(200);\r
+
+      });"
+    language: text/javascript
+order: 4398693319278641

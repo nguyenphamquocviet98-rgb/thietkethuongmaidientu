@@ -1,0 +1,17 @@
+name: ECommerce - DummyJSON
+values:
+  - key: base_url
+    value: 'https://dummyjson.com'
+  - key: username
+    value: emilys
+  - key: password
+    value: emilyspass
+  - key: access_token
+    value: ''
+  - key: user_id
+    value: ''
+  - key: product_id
+    value: ''
+  - key: cart_id
+    value: ''
+color: 0

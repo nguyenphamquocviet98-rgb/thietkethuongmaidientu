@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{base_url}}/products/search?q=phone"
+method: GET
+queryParams:
+  q: phone
+scripts:
+  - type: afterResponse
+    code: "const json = pm.response.json();\r
+
+      \r
+
+      pm.test('Status 200', function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test('Co san pham', function () {\r
+
+      \    pm.expect(json.products).to.be.an('array').that.is.not.empty;\r
+
+      });\r
+
+      \r
+
+      pm.environment.set('product_id', json.products[0].id);"
+    language: text/javascript
+order: 3024481140291457

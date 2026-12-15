@@ -1,0 +1,67 @@
+$kind: http-request
+url: "{{base_url}}/carts/add"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"userId\": {{user_id}},\r
+
+    \  \"products\": [\r
+
+    \    {\r
+
+    \      \"id\": {{product_id}},\r
+
+    \      \"quantity\": 2\r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const json = pm.response.json();\r
+
+      \r
+
+      pm.test('Status 200 hoac 201', function () {\r
+
+      \    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r
+
+      });\r
+
+      \r
+
+      pm.test('Dung user id', function () {\r
+
+      \    pm.expect(json.userId).to.eql(\r
+
+      \        Number(pm.environment.get('user_id'))\r
+
+      \    );\r
+
+      });\r
+
+      \r
+
+      pm.test('Co san pham trong cart', function () {\r
+
+      \    pm.expect(json.products).to.be.an('array').that.is.not.empty;\r
+
+      });\r
+
+      \r
+
+      pm.test('Quantity dung', function () {\r
+
+      \    pm.expect(json.products[0].quantity).to.eql(2);\r
+
+      });\r
+
+      \r
+
+      pm.environment.set('cart_id', json.id);"
+    language: text/javascript
+order: 3522226812123607

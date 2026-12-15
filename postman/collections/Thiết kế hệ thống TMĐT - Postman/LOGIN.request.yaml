@@ -1,0 +1,41 @@
+$kind: http-request
+url: "{{base_url}}/auth/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"{{username}}\",\r
+
+    \  \"password\": \"{{password}}\",\r
+
+    \  \"expiresInMins\": 30\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const json = pm.response.json();\r
+
+      \r
+
+      pm.test('Login thanh cong', function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test('Co accessToken', function () {\r
+
+      \    pm.expect(json.accessToken).to.exist;\r
+
+      });\r
+
+      \r
+
+      pm.environment.set('access_token', json.accessToken);\r
+
+      pm.environment.set('user_id', json.id);"
+    language: text/javascript
+order: 1791332917721
